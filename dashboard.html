@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStart Rwanda</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+
+<body>
+
+<div class="app" id="appShell" style="display:none">
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo-box">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="22" width="6" height="14" rx="2" fill="#136030"/>
+            <rect x="13" y="16" width="6" height="20" rx="2" fill="#136030"/>
+            <rect x="22" y="10" width="6" height="26" rx="2" fill="#136030"/>
+            <rect x="31" y="4" width="6" height="32" rx="2" fill="#136030"/>
+            <path d="M6 20 L16 13 L25 7 L34 2" stroke="#136030" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="30" cy="6" r="3" fill="#136030"/>
+            <circle cx="8" cy="30" r="4" fill="white" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="name">SmartStart</div>
+          <div class="tagline">Start Small. Grow Strong</div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Main</div>
+      <div class="nav-item active" onclick="showScreen('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard</div>
+      <div class="nav-item" onclick="showScreen('borrow',this)"><i class="ti ti-cash" aria-hidden="true"></i> Borrow Money</div>
+      <div class="nav-item" onclick="showScreen('savings',this)"><i class="ti ti-piggy-bank" aria-hidden="true"></i> Save Money</div>
+      <div class="nav-item" onclick="showScreen('repayment',this)"><i class="ti ti-receipt" aria-hidden="true"></i> Repayment</div>
+      <div class="nav-item" onclick="showScreen('transactions',this)"><i class="ti ti-list" aria-hidden="true"></i> Transactions</div>
+      <div class="nav-section">Management</div>
+      <div class="nav-item" id="adminNavItem" onclick="showScreen('admin',this)"><i class="ti ti-shield" aria-hidden="true"></i> Admin Panel</div>
+      <div class="nav-item" onclick="showScreen('notifications',this)"><i class="ti ti-bell" aria-hidden="true"></i> Notifications</div>
+      <div class="nav-item" onclick="showScreen('profile',this)"><i class="ti ti-settings" aria-hidden="true"></i> Settings</div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-pill">
+        <div class="avatar">JM</div>
+        <div class="user-info">
+          <div class="uname">Jean Marie</div>
+          <div class="urole">Customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="page-sub" id="pageSub">Welcome back, Jean Marie 👋</div>
+      </div>
+      <div class="topbar-right">
+        <button class="notif-btn" onclick="showScreen('notifications', document.querySelector('.nav-item:nth-child(8)'))"><i class="ti ti-bell" aria-hidden="true"></i><div class="notif-dot"></div></button>
+        <div class="avatar" style="cursor:pointer" onclick="showScreen('profile', document.querySelector('.nav-item:nth-child(9)'))">JM</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="screen active" id="screen-dashboard">
+        <div class="balance-hero">
+          <div class="balance-label">Total Wallet Balance</div>
+          <div class="balance-amount"><span>RWF</span>124,500</div>
+          <div class="balance-meta">Last updated: Today, 14:32</div>
+          <div class="balance-actions">
+            <button class="bal-btn primary" onclick="showScreen('borrow', document.querySelectorAll('.nav-item')[1])">Borrow Money</button>
+            <button class="bal-btn outline" onclick="showScreen('savings', document.querySelectorAll('.nav-item')[2])">Save Money</button>
+            <button class="bal-btn outline" onclick="showScreen('repayment', document.querySelectorAll('.nav-item')[3])">Repay Loan</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon green"><i class="ti ti-cash" aria-hidden="true"></i></div>
+              <div class="stat-badge up">+12%</div>
+            </div>
+            <div class="stat-label">Active Loan</div>
+            <div class="stat-value">RWF 50,000</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon gold"><i class="ti ti-piggy-bank" aria-hidden="true"></i></div>
+              <div class="stat-badge up">+8%</div>
+            </div>
+            <div class="stat-label">Total Savings</div>
+            <div class="stat-value">RWF 74,500</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon red"><i class="ti ti-clock" aria-hidden="true"></i></div>
+              <div class="stat-badge down">Due soon</div>
+            </div>
+            <div class="stat-label">Next Repayment</div>
+            <div class="stat-value">RWF 5,500</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Recent Transactions</span>
+              <span class="see-all" onclick="showScreen('transactions', document.querySelectorAll('.nav-item')[4])">See all →</span>
+            </div>
+            <div class="txn-item">
+              <div class="txn-icon loan"><i class="ti ti-cash" aria-hidden="true"></i></div>
+              <div class="txn-info"><div class="txn-name">Loan Disbursed</div><div class="txn-date">May 26, 2026</div></div>
+              <div class="txn-amt cr">+50,000</div>
+            </div>
+            <div class="txn-item">
+              <div class="txn-icon save"><i class="ti ti-piggy-bank" aria-hidden="true"></i></div>
+              <div class="txn-info"><div class="txn-name">Savings Deposit</div><div class="txn-date">May 24, 2026</div></div>
+              <div class="txn-amt cr">+10,000</div>
+            </div>
+            <div class="txn-item">
+              <div class="txn-icon repay"><i class="ti ti-receipt" aria-hidden="true"></i></div>
+              <div class="txn-info"><div class="txn-name">Loan Repayment</div><div class="txn-date">May 20, 2026</div></div>
+              <div class="txn-amt dr">-5,500</div>
+            </div>
+            <div class="txn-item">
+              <div class="txn-icon loan"><i class="ti ti-cash" aria-hidden="true"></i></div>
+              <div class="txn-info"><div class="txn-name">Loan Disbursed</div><div class="txn-date">May 15, 2026</div></div>
+              <div class="txn-amt cr">+20,000</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Quick Actions</span></div>
+            <div class="quick-actions">
+              <div class="qa-btn" onclick="showScreen('borrow', document.querySelectorAll('.nav-item')[1])"><i class="ti ti-cash" aria-hidden="true"></i><span>Borrow</span></div>
+              <div class="qa-btn" onclick="showScreen('savings', document.querySelectorAll('.nav-item')[2])"><i class="ti ti-piggy-bank" aria-hidden="true"></i><span>Save</span></div>
+              <div class="qa-btn" onclick="showScreen('repayment', document.querySelectorAll('.nav-item')[3])"><i class="ti ti-receipt" aria-hidden="true"></i><span>Repay</span></div>
+              <div class="qa-btn" onclick="showScreen('transactions', document.querySelectorAll('.nav-item')[4])"><i class="ti ti-list" aria-hidden="true"></i><span>History</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BORROW -->
+      <div class="screen" id="screen-borrow">
+        <div class="borrow-hero">
+          <div class="bh-label">Your Loan Limit</div>
+          <div class="bh-limit">RWF 200,000</div>
+          <div class="bh-sub">Based on your credit score · Interest from 10%</div>
+        </div>
+        <div class="section-title">Select Loan Amount</div>
+        <div class="amounts-grid" id="amountGrid">
+          <div class="amount-chip selected" onclick="selectAmount(this,'5,000',500,7)"><div class="amt">5,000</div><div class="rwf">RWF</div></div>
+          <div class="amount-chip" onclick="selectAmount(this,'10,000',1000,14)"><div class="amt">10,000</div><div class="rwf">RWF</div></div>
+          <div class="amount-chip" onclick="selectAmount(this,'20,000',2000,14)"><div class="amt">20,000</div><div class="rwf">RWF</div></div>
+          <div class="amount-chip" onclick="selectAmount(this,'50,000',5000,30)"><div class="amt">50,000</div><div class="rwf">RWF</div></div>
+          <div class="amount-chip" onclick="selectAmount(this,'100,000',10000,30)"><div class="amt">100,000</div><div class="rwf">RWF</div></div>
+          <div class="amount-chip" onclick="selectAmount(this,'200,000',20000,60)"><div class="amt">200,000</div><div class="rwf">RWF</div></div>
+        </div>
+        <div class="loan-summary">
+          <div class="loan-row"><span class="lk">Loan Amount</span><span class="lv" id="loanAmt">RWF 5,000</span></div>
+          <div class="loan-row"><span class="lk">Interest (10%)</span><span class="lv" id="loanInt">RWF 500</span></div>
+          <div class="loan-row"><span class="lk">Repayment Period</span><span class="lv" id="loanDays">7 days</span></div>
+          <div class="loan-row"><span class="lk">Due Date</span><span class="lv" id="loanDue">June 2, 2026</span></div>
+          <div class="loan-row"><span class="lk" style="font-weight:700">Total to Repay</span><span class="lv" id="loanTotal" style="color:var(--green)">RWF 5,500</span></div>
+        </div>
+        <button class="confirm-btn" onclick="alert('Loan request submitted! Funds will be sent to your MTN MoMo account.')">Confirm & Borrow via MoMo</button>
+      </div>
+
+      <!-- SAVINGS -->
+      <div class="screen" id="screen-savings">
+        <div class="savings-overview">
+          <div class="sav-card accent">
+            <div class="sav-label">Total Savings</div>
+            <div class="sav-value">RWF 74,500</div>
+            <div class="sav-meta">↑ 12% this month</div>
+          </div>
+          <div class="sav-card">
+            <div class="sav-label">Monthly Target</div>
+            <div class="sav-value">RWF 100,000</div>
+            <div class="sav-meta">74.5% achieved</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:20px">
+          <button class="confirm-btn" style="border-radius:var(--radius-sm);font-size:14px;padding:12px">+ Deposit Savings</button>
+          <button style="flex:1;padding:12px;background:none;border:2px solid var(--green);color:var(--green);border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif">Set New Goal</button>
+        </div>
+        <div class="section-title">Savings Goals</div>
+        <div class="goal-card">
+          <div class="goal-top"><span class="goal-name">🏠 New House Fund</span><span class="goal-pct">65%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+          <div class="goal-amounts"><span>RWF 325,000 saved</span><span>Goal: RWF 500,000</span></div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-top"><span class="goal-name">🛒 Business Stock</span><span class="goal-pct">40%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+          <div class="goal-amounts"><span>RWF 40,000 saved</span><span>Goal: RWF 100,000</span></div>
+        </div>
+        <div class="goal-card">
+          <div class="goal-top"><span class="goal-name">📱 Phone Upgrade</span><span class="goal-pct">90%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+          <div class="goal-amounts"><span>RWF 90,000 saved</span><span>Goal: RWF 100,000</span></div>
+        </div>
+      </div>
+
+      <!-- REPAYMENT -->
+      <div class="screen" id="screen-repayment">
+        <div class="card" style="margin-bottom:16px;border:2px solid #fca5a5">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <div style="width:38px;height:38px;background:#fff0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#dc2626;font-size:20px"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+            <div><div style="font-size:14px;font-weight:700;color:#dc2626">Payment Due Soon!</div><div style="font-size:12px;color:var(--text3)">3 days remaining</div></div>
+          </div>
+          <div class="loan-row"><span class="lk">Loan Amount</span><span class="lv">RWF 50,000</span></div>
+          <div class="loan-row"><span class="lk">Interest</span><span class="lv">RWF 5,000</span></div>
+          <div class="loan-row"><span class="lk">Due Date</span><span class="lv" style="color:#dc2626">May 29, 2026</span></div>
+          <div class="loan-row"><span class="lk">Late Fee (if overdue)</span><span class="lv" style="color:#dc2626">RWF 2,500</span></div>
+          <div class="loan-row"><span class="lk" style="font-weight:700">Total Due Now</span><span class="lv" style="color:var(--green);font-size:18px">RWF 55,000</span></div>
+          <button class="confirm-btn" style="margin-top:16px" onclick="alert('Redirecting to MTN MoMo payment...')">Pay Now via MTN MoMo</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Payment History</span></div>
+          <div class="txn-item"><div class="txn-icon repay"><i class="ti ti-check" aria-hidden="true"></i></div><div class="txn-info"><div class="txn-name">Loan #1042 Repaid</div><div class="txn-date">May 20, 2026</div></div><div class="txn-amt dr">-5,500</div></div>
+          <div class="txn-item"><div class="txn-icon repay"><i class="ti ti-check" aria-hidden="true"></i></div><div class="txn-info"><div class="txn-name">Loan #1035 Repaid</div><div class="txn-date">May 5, 2026</div></div><div class="txn-amt dr">-11,000</div></div>
+          <div class="txn-item"><div class="txn-icon repay"><i class="ti ti-check" aria-hidden="true"></i></div><div class="txn-info"><div class="txn-name">Loan #1028 Repaid</div><div class="txn-date">Apr 18, 2026</div></div><div class="txn-amt dr">-22,000</div></div>
+        </div>
+      </div>
+
+      <!-- TRANSACTIONS -->
+      <div class="screen" id="screen-transactions">
+        <div class="filter-row">
+          <button class="filter-chip active" onclick="setFilter(this,'All')">All</button>
+          <button class="filter-chip" onclick="setFilter(this,'Loans')">Loans</button>
+          <button class="filter-chip" onclick="setFilter(this,'Savings')">Savings</button>
+          <button class="filter-chip" onclick="setFilter(this,'Repayments')">Repayments</button>
+        </div>
+        <div class="txn-table">
+          <div class="txn-table-header"><span>Description</span><span>Type</span><span>Date</span><span style="text-align:right">Amount</span></div>
+          <div class="txn-row"><span><strong>Loan Disbursed</strong><br><span style="color:var(--text3);font-size:11px">Loan #1043</span></span><span><span class="txn-type-badge badge-loan">Loan</span></span><span>May 26</span><span style="text-align:right;color:var(--green);font-weight:700">+50,000</span></div>
+          <div class="txn-row"><span><strong>Savings Deposit</strong><br><span style="color:var(--text3);font-size:11px">House Fund</span></span><span><span class="txn-type-badge badge-save">Saving</span></span><span>May 24</span><span style="text-align:right;color:var(--green);font-weight:700">+10,000</span></div>
+          <div class="txn-row"><span><strong>Loan Repayment</strong><br><span style="color:var(--text3);font-size:11px">Loan #1042</span></span><span><span class="txn-type-badge badge-repay">Repay</span></span><span>May 20</span><span style="text-align:right;color:#dc2626;font-weight:700">-5,500</span></div>
+          <div class="txn-row"><span><strong>Savings Deposit</strong><br><span style="color:var(--text3);font-size:11px">Business Stock</span></span><span><span class="txn-type-badge badge-save">Saving</span></span><span>May 18</span><span style="text-align:right;color:var(--green);font-weight:700">+5,000</span></div>
+          <div class="txn-row"><span><strong>Loan Disbursed</strong><br><span style="color:var(--text3);font-size:11px">Loan #1041</span></span><span><span class="txn-type-badge badge-loan">Loan</span></span><span>May 15</span><span style="text-align:right;color:var(--green);font-weight:700">+20,000</span></div>
+          <div class="txn-row"><span><strong>Loan Repayment</strong><br><span style="color:var(--text3);font-size:11px">Loan #1035</span></span><span><span class="txn-type-badge badge-repay">Repay</span></span><span>May 5</span><span style="text-align:right;color:#dc2626;font-weight:700">-11,000</span></div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="screen" id="screen-admin">
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="as-label">Total Users</div><div class="as-value">1,284</div><div class="as-change up">↑ 34 this week</div></div>
+          <div class="admin-stat"><div class="as-label">Active Loans</div><div class="as-value">342</div><div class="as-change up">↑ 12 today</div></div>
+          <div class="admin-stat"><div class="as-label">Total Disbursed</div><div class="as-value">RWF 48M</div><div class="as-change up">↑ 8% this month</div></div>
+          <div class="admin-stat"><div class="as-label">Overdue Loans</div><div class="as-value">18</div><div class="as-change down">↑ 3 this week</div></div>
+        </div>
+        <div class="section-title">Loan Applications</div>
+        <div class="users-table">
+          <div class="ut-header"><span>Customer</span><span>Amount</span><span>Requested</span><span>Status</span><span>Action</span></div>
+          <div class="ut-row"><span><strong>Amina Uwase</strong><br><span style="color:var(--text3);font-size:11px">+250 788 001 234</span></span><span>RWF 50,000</span><span>Today</span><span><span class="status-badge status-pending">Pending</span></span><span><button class="approve-btn" onclick="alert('Loan approved!')">Approve</button><button class="reject-btn" onclick="alert('Loan rejected.')">Reject</button></span></div>
+          <div class="ut-row"><span><strong>Keza Honorine</strong><br><span style="color:var(--text3);font-size:11px">+250 722 456 789</span></span><span>RWF 20,000</span><span>Yesterday</span><span><span class="status-badge status-pending">Pending</span></span><span><button class="approve-btn" onclick="alert('Loan approved!')">Approve</button><button class="reject-btn" onclick="alert('Loan rejected.')">Reject</button></span></div>
+          <div class="ut-row"><span><strong>Jean Paul Habimana</strong><br><span style="color:var(--text3);font-size:11px">+250 735 111 222</span></span><span>RWF 100,000</span><span>May 24</span><span><span class="status-badge status-active">Active</span></span><span style="color:var(--text3);font-size:12px">Disbursed</span></div>
+          <div class="ut-row"><span><strong>Claudine Mukamana</strong><br><span style="color:var(--text3);font-size:11px">+250 788 999 000</span></span><span>RWF 30,000</span><span>May 22</span><span><span class="status-badge status-overdue">Overdue</span></span><span style="color:#dc2626;font-size:12px;font-weight:600">Send Reminder</span></div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="screen" id="screen-notifications">
+        <div class="card">
+          <div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start">
+            <div style="width:38px;height:38px;background:#fff0f0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#dc2626;flex-shrink:0"><i class="ti ti-alert-circle" aria-hidden="true"></i></div>
+            <div><div style="font-size:14px;font-weight:700">Loan repayment due in 3 days</div><div style="font-size:13px;color:var(--text3);margin-top:2px">Your loan of RWF 50,000 is due on May 29. Pay now to avoid late fees.</div><div style="font-size:11px;color:var(--text3);margin-top:4px">2 hours ago</div></div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start">
+            <div style="width:38px;height:38px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--green);flex-shrink:0"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <div><div style="font-size:14px;font-weight:700">Loan approved!</div><div style="font-size:13px;color:var(--text3);margin-top:2px">Your loan request of RWF 50,000 has been approved. Funds sent to your MoMo.</div><div style="font-size:11px;color:var(--text3);margin-top:4px">May 26, 2026</div></div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px 0;align-items:flex-start">
+            <div style="width:38px;height:38px;background:var(--gold-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b8860b;flex-shrink:0"><i class="ti ti-star" aria-hidden="true"></i></div>
+            <div><div style="font-size:14px;font-weight:700">Savings milestone reached!</div><div style="font-size:13px;color:var(--text3);margin-top:2px">Congratulations! You've saved RWF 74,500 this month. Keep growing strong!</div><div style="font-size:11px;color:var(--text3);margin-top:4px">May 24, 2026</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="screen" id="screen-profile">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Personal Info</span><span class="see-all">Edit</span></div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+  <div id="profileInitials" style="width:56px;height:56px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:white">U</div>
+  <div>
+    <div id="profileName" style="font-size:16px;font-weight:700">Loading...</div>
+    <div id="profileMember" style="font-size:13px;color:var(--text3)">Member since...</div>
+  </div>
+</div>
+<div class="loan-row"><span class="lk">Phone</span><span class="lv" id="profilePhone">Loading...</span></div>
+            <div class="loan-row"><span class="lk">Phone</span><span class="lv" id="profilePhone">Loading...</span></div>
+            <div class="loan-row"><span class="lk">Location</span><span class="lv">Kigali, Rwanda</span></div>
+            <div class="loan-row"><span class="lk">Language</span><span class="lv">English / Kinyarwanda</span></div>
+            <div class="loan-row"><span class="lk">Credit Score</span><span class="lv" style="color:var(--green)">Good (720)</span></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Security</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <button style="width:100%;padding:12px;background:var(--green-light);color:var(--green);border:1px solid var(--green);border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;text-align:left" onclick="alert('PIN change flow')"><i class="ti ti-lock" style="margin-right:8px" aria-hidden="true"></i> Change PIN</button>
+              <button style="width:100%;padding:12px;background:var(--green-light);color:var(--green);border:1px solid var(--green);border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;text-align:left" onclick="alert('Biometric settings')"><i class="ti ti-fingerprint" style="margin-right:8px" aria-hidden="true"></i> Biometric Login</button>
+              <button style="width:100%;padding:12px;background:#fff0f0;color:#dc2626;border:1px solid #fca5a5;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;text-align:left" onclick="handleLogout()"><i class="ti ti-logout" style="margin-right:8px" aria-hidden="true"></i> Log Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- WELCOME SCREEN -->
+<div id="welcomeScreen" class="welcome-wrap">
+  <div class="welcome-left">
+    <div class="wl-logo">
+      <div class="wl-logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="22" width="6" height="14" rx="2" fill="#136030"/>
+          <rect x="13" y="16" width="6" height="20" rx="2" fill="#136030"/>
+          <rect x="22" y="10" width="6" height="26" rx="2" fill="#136030"/>
+          <rect x="31" y="4" width="6" height="32" rx="2" fill="#136030"/>
+          <path d="M6 20 L16 13 L25 7 L34 2" stroke="#136030" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="30" cy="6" r="3" fill="#136030"/>
+        </svg>
+      </div>
+      <div class="wl-logo-text">
+        <div class="wln">SmartStart Rwanda</div>
+        <div class="wlt">Start Small. Grow Strong</div>
+      </div>
+    </div>
+    <div class="welcome-headline">Building Better<br><span class="gold">Opportunities</span><br>For Rwanda</div>
+    <div class="welcome-desc">Empowering small businesses and individuals with simple, fast financial solutions for a better future.</div>
+    <div class="features-list">
+      <div class="feat-item"><div class="feat-dot"><i class="ti ti-cash" aria-hidden="true"></i></div>Small loans from RWF 5,000</div>
+      <div class="feat-item"><div class="feat-dot"><i class="ti ti-piggy-bank" aria-hidden="true"></i></div>Secure savings & goals</div>
+      <div class="feat-item"><div class="feat-dot"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>MTN MoMo & Airtel Money</div>
+      <div class="feat-item"><div class="feat-dot"><i class="ti ti-shield-check" aria-hidden="true"></i></div>Fast, safe, always available</div>
+    </div>
+  </div>
+  <div class="welcome-right">
+    <div class="welcome-card">
+      <div style="width:64px;height:64px;background:var(--green);border-radius:16px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+        <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+          <rect x="4" y="22" width="6" height="14" rx="2" fill="white"/>
+          <rect x="13" y="16" width="6" height="20" rx="2" fill="white"/>
+          <rect x="22" y="10" width="6" height="26" rx="2" fill="white"/>
+          <rect x="31" y="4" width="6" height="32" rx="2" fill="white"/>
+          <path d="M6 20 L16 13 L25 7 L34 2" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="30" cy="6" r="3" fill="white"/>
+        </svg>
+      </div>
+      <div class="wc-title">Welcome Back</div>
+      <div class="wc-sub">Access your SmartStart account to manage your loans, savings, and more.</div>
+      <button class="wc-btn-primary" onclick="showLogin()">Login to Account</button>
+      <button class="wc-btn-outline" onclick="showRegister()">Create Account</button>
+      <div class="wc-ussd">
+        <div class="ussd-code">*147#</div>
+        <div class="ussd-label">No internet? Use USSD anytime</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" style="display:none" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+          <rect x="4" y="22" width="6" height="14" rx="2" fill="white"/>
+          <rect x="13" y="16" width="6" height="20" rx="2" fill="white"/>
+          <rect x="22" y="10" width="6" height="26" rx="2" fill="white"/>
+          <rect x="31" y="4" width="6" height="32" rx="2" fill="white"/>
+          <path d="M6 20 L16 13 L25 7 L34 2" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="30" cy="6" r="3" fill="white"/>
+        </svg>
+      </div>
+      <div class="ln">SmartStart Rwanda</div>
+      <div class="lt">Start Small. Grow Strong</div>
+    </div>
+    <div class="login-title">Login to your account</div>
+    <div class="login-sub">Enter your email and password to continue</div>
+    <div id="loginError" style="display:none;background:#fff0f0;border:1px solid #fca5a5;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px"></div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" id="loginEmail" type="email" placeholder="example@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="loginPassword" type="password" placeholder="Enter your password">
+    </div>
+    <button class="login-btn" id="loginBtn" onclick="handleLogin()">Login</button>
+    <div class="forgot"><a onclick="alert('OTP reset coming soon!')">Forgot Password?</a></div>
+    <div class="register-link">New to SmartStart? <a onclick="showRegister()">Register here</a></div>
+  </div>
+</div>
+
+<!-- REGISTER SCREEN -->
+<div id="registerScreen" style="display:none" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 40 40" fill="none" width="40" height="40">
+          <rect x="4" y="22" width="6" height="14" rx="2" fill="white"/>
+          <rect x="13" y="16" width="6" height="20" rx="2" fill="white"/>
+          <rect x="22" y="10" width="6" height="26" rx="2" fill="white"/>
+          <rect x="31" y="4" width="6" height="32" rx="2" fill="white"/>
+          <path d="M6 20 L16 13 L25 7 L34 2" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="30" cy="6" r="3" fill="white"/>
+        </svg>
+      </div>
+      <div class="ln">SmartStart Rwanda</div>
+      <div class="lt">Start Small. Grow Strong</div>
+    </div>
+    <div class="login-title">Create your account</div>
+    <div class="login-sub">Join SmartStart and start growing today</div>
+    <div id="registerError" style="display:none;background:#fff0f0;border:1px solid #fca5a5;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px"></div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="regName" type="text" placeholder="Jean Marie Ndayishimiye">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" id="regEmail" type="email" placeholder="example@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input class="form-input" id="regPhone" type="tel" placeholder="+250 7XX XXX XXX">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="regPassword" type="password" placeholder="At least 6 characters">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Confirm Password</label>
+      <input class="form-input" id="regConfirm" type="password" placeholder="Repeat your password">
+    </div>
+    <button class="login-btn" id="registerBtn" onclick="handleRegister()">Create Account</button>
+    <div class="register-link">Already have an account? <a onclick="showLogin()">Login here</a></div>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
+
